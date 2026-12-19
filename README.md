@@ -29,6 +29,12 @@ notas/
 └── versao-antiga/                   o projeto React + Express de 2021, guardado como estava
 ```
 
+## Baixar o APK de teste
+
+No celular, abra https://github.com/RayanDiniz/notas/releases/download/teste/notas-teste.apk e instale (o Android pede para permitir apps desta fonte).
+O link é sempre o mesmo e traz a versão mais nova da `main`. Cada versão nova instala por cima da anterior, sem perder os dados.
+É uma versão de teste, não a da loja.
+
 ## Gerar os apps
 
 **Pelo GitHub:** cada push na branch `main` (ou na `apps-zinidtech`) roda dois workflows. Os arquivos ficam em Actions → execução → Artifacts:
