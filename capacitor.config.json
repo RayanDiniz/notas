@@ -1,0 +1,12 @@
+{
+  "appId": "com.rayandiniz.notas",
+  "appName": "Notas",
+  "webDir": "www",
+  "backgroundColor": "#101114",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <title>Notas</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="zt-apps.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="zt-app" id="lista-tela">
+    <header class="zt-barra">
+      <h1>Notas<span class="zt-ponto">.</span></h1>
+      <div class="menu-caixa">
+        <button class="zt-icone-botao" id="abrir-menu" type="button" aria-label="Mais opções" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="menu" id="menu" role="menu" hidden>
+          <button type="button" role="menuitem" id="exportar"></button>
+          <button type="button" role="menuitem" id="importar"></button>
+        </div>
+      </div>
+    </header>
+    <div class="topo-busca">
+      <label class="zt-busca">
+        <span class="lupa"></span>
+        <input class="zt-campo" id="busca" type="search" placeholder="Buscar nas notas" autocomplete="off" aria-label="Buscar nas notas">
+      </label>
+    </div>
+    <main class="zt-conteudo" id="conteudo">
+      <section id="secao-fixadas" hidden>
+        <h2 class="zt-rotulo">Fixadas</h2>
+        <ul class="grade" id="fixadas"></ul>
+      </section>
+      <section id="secao-outras">
+        <h2 class="zt-rotulo" id="rotulo-outras" hidden>Outras</h2>
+        <ul class="grade" id="outras"></ul>
+      </section>
+      <div class="zt-vazio" id="vazio" hidden>
+        <img src="icone.svg" alt="">
+        <strong id="vazio-titulo">Nenhuma nota ainda</strong>
+        <span id="vazio-texto">Toque no + para escrever a primeira.</span>
+      </div>
+    </main>
+    <button class="zt-fab" id="nova" type="button" aria-label="Nova nota"></button>
+  </div>
+
+  <section class="zt-folha editor" id="editor" hidden aria-label="Editar nota">
+    <header class="zt-barra">
+      <button class="zt-icone-botao" id="fechar-editor" type="button" aria-label="Voltar"></button>
+      <span class="espaco"></span>
+      <button class="zt-icone-botao" id="fixar" type="button" aria-label="Fixar nota" aria-pressed="false"></button>
+      <button class="zt-icone-botao" id="apagar" type="button" aria-label="Apagar nota"></button>
+    </header>
+    <div class="editor-corpo">
+      <input class="editor-titulo" id="titulo" type="text" placeholder="Título" maxlength="120" aria-label="Título">
+      <textarea class="editor-texto" id="texto" placeholder="Escreva aqui..." aria-label="Texto da nota"></textarea>
+    </div>
+    <footer class="editor-rodape zt-apoio" id="rodape"></footer>
+  </section>
+
+  <script src="zt-comum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
