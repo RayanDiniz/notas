@@ -73,6 +73,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--zt-texto); outline-offset: 2px; }
 ::selection { background: var(--zt-vermelho); color: var(--zt-texto); }
 [hidden] { display: none !important; }
+* { scrollbar-width: thin; scrollbar-color: var(--zt-borda) transparent; }
 
 /* ---------- Estrutura de tela ---------- */
 .zt-app { display: flex; flex-direction: column; height: 100%; max-width: 760px; margin: 0 auto; }

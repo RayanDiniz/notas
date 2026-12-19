@@ -38,6 +38,9 @@
     importar: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
     hoje: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.5"/>',
     relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    visto: '<path d="M4 12l5 5L20 6"/>',
+    lista: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11"/><circle cx="4.5" cy="18" r="1"/>',
+    nota: '<path d="M4 6h16M4 12h16M4 18h10"/>',
   };
 
   function icone(nome) {

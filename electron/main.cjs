@@ -2,6 +2,9 @@
 const { app, BrowserWindow, shell } = require("electron");
 const path = require("node:path");
 
+// Datas, horas e textos do sistema em português do Brasil.
+app.commandLine.appendSwitch("lang", "pt-BR");
+
 function criarJanela() {
   const janela = new BrowserWindow({
     width: 440,
