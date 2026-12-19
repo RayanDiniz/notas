@@ -31,7 +31,7 @@ notas/
 
 ## Gerar os apps
 
-**Pelo GitHub:** cada push na branch `apps-zinidtech` roda dois workflows. Os arquivos ficam em Actions → execução → Artifacts:
+**Pelo GitHub:** cada push na branch `main` (ou na `apps-zinidtech`) roda dois workflows. Os arquivos ficam em Actions → execução → Artifacts:
 - "APK Android (debug)": `notas-debug-apk`
 - "Apps de desktop (Linux e Windows)": `notas-linux` (AppImage e .deb) e `notas-windows` (instalador e portátil)
 
