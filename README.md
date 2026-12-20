@@ -1,56 +1,87 @@
+<p align="center">
+  <img src="design/icones/notas-1024.png" alt="Ícone do Notas" width="128">
+</p>
+
 <h1 align="center">Notas</h1>
 
-<p align="center">Bloco de notas da ZinidTech: simples, rápido e sem internet. App Android e de desktop para Linux e Windows.</p>
+<p align="center">
+  Bloco de notas simples e rápido, da <b>ZinidTech</b>.<br>
+  Funciona no navegador, no Android, no Linux e no Windows, sem anúncios e sem coletar dados.
+</p>
 
-## O que faz
+<p align="center">
+  <a href="https://github.com/RayanDiniz/notas/releases/latest/download/Notas-Android.apk"><img src="https://img.shields.io/badge/Android-baixar%20APK-101114?style=flat-square&logo=android&logoColor=3DDC84" alt="Android"></a>
+  <a href="https://github.com/RayanDiniz/notas/releases/latest/download/Notas-Windows-Instalador.exe"><img src="https://img.shields.io/badge/Windows-baixar-101114?style=flat-square&logo=windows&logoColor=white" alt="Windows"></a>
+  <a href="https://github.com/RayanDiniz/notas/releases/latest/download/Notas-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-baixar-101114?style=flat-square&logo=linux&logoColor=white" alt="Linux"></a>
+</p>
 
-- Escreve notas com título e texto, com salvamento automático (não tem botão Salvar).
-- Fixa as notas importantes no topo.
-- Busca em todas as notas, destacando o termo encontrado.
-- Apagar mostra um aviso com **Desfazer**.
-- Exporta e importa uma cópia das notas (arquivo `.json`) para levar a outro aparelho. No Android, a cópia vai para a área de transferência.
-- Tudo fica no aparelho, sem conta e sem internet.
-- Atalhos no desktop: `Ctrl+N` nova nota, `Esc` volta para a lista.
+<p align="center">
+  <img src="play-store/captura-1-notas.png" alt="Notas com notas fixadas no topo" width="260">
+</p>
+
+## Baixar
+
+A versão mais nova de cada plataforma está em **[Releases → Latest](https://github.com/RayanDiniz/notas/releases/latest)**,
+e as versões antigas continuam na **[lista de versões](https://github.com/RayanDiniz/notas/releases)**.
+
+| Plataforma | Download |
+|---|---|
+| 🌐 Web | abra `web/index.html` no navegador (o site ainda não foi criado) |
+| 🤖 Android | [Notas-Android.apk](https://github.com/RayanDiniz/notas/releases/latest/download/Notas-Android.apk) |
+| 🪟 Windows | [Instalador](https://github.com/RayanDiniz/notas/releases/latest/download/Notas-Windows-Instalador.exe) · [Portátil, sem instalar](https://github.com/RayanDiniz/notas/releases/latest/download/Notas-Windows-Portatil.exe) |
+| 🐧 Linux | [AppImage](https://github.com/RayanDiniz/notas/releases/latest/download/Notas-Linux.AppImage) · [.deb (Debian, Ubuntu, Mint)](https://github.com/RayanDiniz/notas/releases/latest/download/Notas-Linux.deb) |
+
+No Android, permita instalar apps desta fonte quando o celular pedir. No Windows, se aparecer o aviso do SmartScreen,
+clique em **Mais informações** e depois em **Executar assim mesmo**.
+
+## Recursos
+
+- Notas com título e texto, salvas sozinhas, sem botão de salvar.
+- Fixe as notas importantes no topo.
+- Busca em todas as notas, com o termo destacado.
+- Apagar mostra um aviso com Desfazer.
+- Exporta e importa uma cópia das notas (`.json`); ao importar, só a versão mais recente de cada nota fica.
+- Atalhos no computador: `Ctrl+N` nova nota, `Esc` volta para a lista.
+- Funciona sem internet. Sem anúncios, sem conta e sem coleta de dados ([política de privacidade](web/politica-de-privacidade.html)).
 
 ## Estrutura
 
 ```
-notas/
-├── index.html, app.js, style.css    o app
-├── icone.svg                        ícone usado dentro do app (gerado)
-├── design/padrao/                   padrão visual dos apps da ZinidTech (cópia): cores, fonte Inter, componentes
-├── design/icones/                   ícones no estilo do pacote (gerar-icones.py)
-├── capacitor.config.json            app Android com.rayandiniz.notas
-├── scripts/copiar-web.mjs           copia o app e o padrão para www/
-├── android/                         projeto Android gerado pelo Capacitor
-├── electron/main.cjs                janela do app de desktop (Linux e Windows)
-├── build/                           ícones do desktop (icon.png e icon.ico)
-├── .github/workflows/               gera o APK e os apps de desktop no GitHub Actions
-└── versao-antiga/                   o projeto React + Express de 2021, guardado como estava
+web/            o app em HTML, CSS e JavaScript: o site e a base de todas as plataformas
+android/        app Android (Capacitor)
+desktop/        apps de desktop (Electron): electron/ comum, linux/ e windows/ com os recursos de cada um
+play-store/     textos e imagens da página da Play Store
+design/icones/  ícone do Notas e o gerador de todos os tamanhos
+tests/          testes da conferência das notas
+docs/           documentação
+versao-antiga/  o projeto React + Express de 2021, guardado como estava
 ```
 
-## Baixar o APK de teste
+Detalhes em [docs/ESTRUTURA.md](docs/ESTRUTURA.md).
 
-No celular, abra https://github.com/RayanDiniz/notas/releases/download/teste/notas-teste.apk e instale (o Android pede para permitir apps desta fonte).
-O link é sempre o mesmo e traz a versão mais nova da `main`. Cada versão nova instala por cima da anterior, sem perder os dados.
-É uma versão de teste, não a da loja.
+## Desenvolvimento
 
-## Gerar os apps
-
-**Pelo GitHub:** cada push na branch `main` (ou na `apps-zinidtech`) roda dois workflows. Os arquivos ficam em Actions → execução → Artifacts:
-- "APK Android (debug)": `notas-debug-apk`
-- "Apps de desktop (Linux e Windows)": `notas-linux` (AppImage e .deb) e `notas-windows` (instalador e portátil)
-
-**No seu PC** (Node 24; para o Android também JDK 21 e Android SDK):
+Precisa do Node 24. O Android pede também o JDK 21 e o Android SDK.
 
 ```bash
 npm install
-npm run desktop            # abre o app no PC
-npm run android:apk        # APK em android/app/build/outputs/apk/debug/app-debug.apk
-npm run desktop:linux      # instaláveis em dist/
-npm run desktop:windows
+npm test                 # testes da conferência das notas
+npm run desktop          # abre o app de desktop
+npm run desktop:linux    # gera AppImage e .deb em dist/
+npm run desktop:windows  # gera o instalador e o portátil em dist/
+npm run android:apk      # gera o APK de debug
 ```
 
-**Ícones:** veja `design/icones/ESTILO.md`. Depois de mudar um glifo, rode `npm run icones`.
+Para ver o site, basta abrir `web/index.html` no navegador.
 
-**Padrão visual:** veja `design/padrao/PADRAO-VISUAL.md`. É uma cópia do padrão comum dos apps simples da ZinidTech; mude o padrão em todos os apps juntos.
+## Documentação
+
+- [Estrutura e decisões](docs/ESTRUTURA.md)
+- [Análise de segurança](docs/SEGURANCA.md)
+- [Versões oficiais e downloads](docs/VERSOES.md)
+- [Publicar na Play Store](docs/PLAY-STORE.md)
+- [Ícone e estilo](design/icones/ESTILO.md)
+
+## Ajude o projeto
+
+Para apoiar o trabalho, você pode enviar um Pix pelo link https://livepix.gg/rayandiniz
