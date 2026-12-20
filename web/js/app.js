@@ -4,8 +4,9 @@
   const CHAVE = "zt-notas";
   const $ = (id) => document.getElementById(id);
 
-  let dados = ZT.carregar(CHAVE, { versao: 1, notas: [] });
-  if (!dados || !Array.isArray(dados.notas)) dados = { versao: 1, notas: [] };
+  const { limparDados, mesclar } = window.NotasDados;
+  // As notas guardadas passam pela conferência de dados.js antes de entrar na tela.
+  let dados = limparDados(ZT.carregar(CHAVE, null), ZT.novoId);
   let aberta = null; // id da nota no editor
 
   const guardar = () => ZT.salvar(CHAVE, dados);
@@ -186,28 +187,7 @@
   $("importar").addEventListener("click", async () => {
     const lido = await ZT.importar();
     if (!lido) return;
-    const recebidas = Array.isArray(lido.notas) ? lido.notas : [];
-    let novas = 0;
-    let atualizadas = 0;
-    for (const r of recebidas) {
-      if (!r || typeof r.id !== "string") continue;
-      const n = {
-        id: r.id,
-        titulo: String(r.titulo || ""),
-        texto: String(r.texto || ""),
-        fixada: !!r.fixada,
-        criada: Number(r.criada) || Date.now(),
-        editada: Number(r.editada) || Date.now(),
-      };
-      const atual = acharNota(n.id);
-      if (!atual) {
-        dados.notas.push(n);
-        novas++;
-      } else if (n.editada > atual.editada) {
-        Object.assign(atual, n);
-        atualizadas++;
-      }
-    }
+    const { novas, atualizadas } = mesclar(dados, lido, ZT.novoId);
     guardar();
     desenhar();
     ZT.aviso(`${novas} ${novas === 1 ? "nota nova" : "notas novas"}, ${atualizadas} ${atualizadas === 1 ? "atualizada" : "atualizadas"}.`);
@@ -216,7 +196,7 @@
   // Outra janela do app mexeu nas notas (desktop): recarrega.
   window.addEventListener("storage", (e) => {
     if (e.key === CHAVE && !aberta) {
-      dados = ZT.carregar(CHAVE, dados);
+      dados = limparDados(ZT.carregar(CHAVE, dados), ZT.novoId);
       desenhar();
     }
   });
